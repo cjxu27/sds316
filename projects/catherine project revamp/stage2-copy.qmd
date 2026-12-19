@@ -45,7 +45,6 @@ From the value counts of each unique observation/racial group in this dataset, m
 
 ## Q2: race of suspect
 
-
 ```{python}
 # breakdown of suspect race
 count_sr = df["Suspect Race"].value_counts()
@@ -56,8 +55,6 @@ print(count_sr)
 
 
 Most of the suspects in NYC domestic violence incident reports were also Black and white, but there seems to be a slightly wider gap between the number of Black suspects and white suspects (195.8K - 121.1K for Black and white victims, respectively versus 190.8K - 104.4K for Black and white suspects, respectively). I don't think this is a huge gap/disparity, but there do seem to be more Black suspects and victims that get reported to the NYPD in general.
-
-
 
 
 ## Q3: victim-suspect race correlation/patterns?
@@ -117,7 +114,6 @@ count_ot = df["Offense Type"].value_counts()
 print(count_ot)
 ```
 
-
 The vast majority of the offenses were 'DIRs', which means general domestic incident reports. Only a few were specifically labeled felony assault or rape, which doesn't really elucidate anything for my research question but does highlight how often something is reported as rape or sexual assault. Most of these were general domestic reports, but this is very vague and could imply a lot of different types of abuse (very few seem to have been labeled a felony assault, which I interpret to be strictly physical in nature).
 
 
@@ -139,7 +135,6 @@ total_rows = len(df)
 pov_proportion = count_poverty / total_rows * 100
 print(pov_proportion)
 ```
-
 
 202,325 of the reports in this dataset, which constitutes about 42% of all reports in this dataset, had a categorical indicator of '1' == Yes for a high poverty rate. I am not sure if the rows lacking a '1' imply the report occurred an area with a low poverty rate or if there was simply not enough information, but a significant proportion of these incidents tended to be in areas with high poverty rates.
 

@@ -1,7 +1,7 @@
 ---
 title: "Code is law: How COMPAS affects the way the judiciary handles the risk of recidivism"
 subtitle: "Christoph Engels, Lorenz Linhardt & Marcel Schubert"
-description: "Lecture for Week11-C1"
+description: "Lecture for Week 11-C1"
 author: "Catherine Xu"
 topics:
 - "COMPAS risk assessments"
