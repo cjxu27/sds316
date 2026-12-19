@@ -138,6 +138,38 @@ I'll ask you a **technical** question, chosen from the following questions. I mi
 
 -   Describe the steps (in Python) to load and clean a dataset in advance of analysis.
 
+#### Finals Questions
+
+During the final oral exam, we'll talk both about the course material and your project. The final will have a particular emphasis on your reflections about the material, your project, and the class as a whole.
+
+**24 hours before your final exam** Send me a slack message with your answers to the following questions:
+
+1.  What did you get right in the design and implementation of your research project?
+2.  What would you do differently if you had to start again tomorrow?
+3.  What are you proudest of in the project?
+
+**At the final exam** We will discuss your answers to the project above, and I will ask you two question from the list below
+
+1.  Name the 3 most difficult technical aspects of your project, and the specific steps you used to fix one of them
+
+2.  Explain a new coding technique you learned doing this project
+
+3.  Describe how you would have structured your project differently (technically or re: research question or data)
+
+4.  What is the biggest methodological limitation of your project? How would you fix it?
+
+5.  Diagram the git branching workflow
+
+6.  What do github's automated tests do?
+
+7.  Identify three reasons you would or would not want surveillance cameras in your community? Support w/ evidence from the reading.
+
+8.  Describe 2 challenges with crime prediction algorithms
+
+9.  Describe 2 challenges with recidivism/risk prediction algorithms
+
+10. Describe some of the social factors that complicate the act of quantifying crime
+
 ## Research Project
 
 The research project will have many component parts and will be a project that we scaffold over the course of the semester so that you will have the chance to continue to refine and revise your thinking. This project includes submitting many smaller tasks, including research questions, a bibliography, a literature review, first draft, final draft, and a code + documentation bundle. Each component will be graded separately.
@@ -287,13 +319,13 @@ During the final stage of the project, we're practicing:
 
 #### Key Deliverables
 
--   final report
+-   final report *This is your final research project folder*
 
 -   presentation to the class
 
 -   Updated `g.cluster-name.qmd` file to list all of the projects from the group.
 
--   self-reflection (private)
+-   self-reflection (private -- you will turn this in before your final exam)
 
 ## ⚠️ Submitting Work
 

@@ -69,7 +69,7 @@ Your final grade will be determined by a combination of:
 -   Class Summary Sheets - 15%\
 -   Leading class and/or leading small group discussions - 15%\
 -   Research project (and its component parts) - 50%\
--   Midterm evaluation - 10%\
+-   Midterm and final evaluations - 10%\
 -   Final presentation - 10%
 
 For more details about each component, please see [Assignments Overview](assignments.qmd)
