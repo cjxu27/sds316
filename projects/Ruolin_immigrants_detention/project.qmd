@@ -1,0 +1,22 @@
+---
+title: "Who Is Held in ICE Detention? Criminal Conviction Status in the FY2025 Detained Population"
+author:
+  - "Ruolin Kang"
+date: 2026-12-21
+description: "An exploration of the criminal conviction status of people held in ICE detention during fiscal year 2025, the first year of President Trump's second term."
+categories: [Demographics, Immigration, Detention, Crimmigration]
+image: "images/2025-09-20_broadview_il_ice_protest.png"
+---
+
+## Project Overview
+
+This project looks at who is held in U.S. immigration detention, focusing on the criminal conviction status of people in ICE detention during fiscal year 2025 (October 2024 – September 2025), which covers the first year of President Trump's second term. Immigration detention is often described as a way to hold people who are a danger to public safety, so I wanted to see whether ICE's own numbers fit that description.
+
+Using ICE's published FY2025 Detention Statistics, I compare how many detainees had a criminal conviction, how many only had pending charges, and how many had no criminal record at all. I also look at how serious the recorded convictions were, using ICE's threat level classifications, and at how the detained population changed over the year and which groups grew the most. So far, I've found that about 71.5% of detainees had no criminal conviction, only about 6.6% were in ICE's most severe threat level, and among people arrested by ICE, the group with no conviction and no pending charges grew almost 18 times between October 2024 and August 2025.
+
+### Components
+
+- [Research Plan](research-plan.qmd)
+- [Exploratory Data Analysis](stage2.qmd)
+- [Initial draft writing & reflection](stage2-writing.qmd)
+- [Final project](index.qmd)

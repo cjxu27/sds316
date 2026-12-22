@@ -1,0 +1,182 @@
+U.S. Immigration and Customs Enforcement,
+These statistics are made available to the public pursuant to the Fiscal Year 2020 Department of Homeland Security Appropriations Bill.,
+ICE FOOTNOTES,
+Term,Definition
+ADP,Average daily population
+ALIP,Average length in program
+ALOS,Average length of stay
+AOR,Area of Responsibility
+ATD,Alternatives to Detention
+Bonded Out-FO,An alien is bonded out due to decision by the Field Office
+Bonded Out-IJ,An alien is bonded out due to decision by the Immigration Judge
+CBP,Customs and Border Protection
+Classification Level (ADP),"Upon admission and periodically thereafter, detainees are categorized into a security level based on a variety of public safety factors, and are housed accordingly.  Factors include prior convictions, threat risk, disciplinary record, special vulnerabilities, and special management concerns.  Detainees are categorized into one of four classes of security risk: A/low, B/medium low, C/medium high, and D/high.  "
+Credible Fear,"A finding by USCIS or an Immigration Judge that, taking into account the credibility of the statements made by the alien in support of the alien’s claim and such other facts as are known to the interviewing USCIS officer or Immigration Judge, there is a significant possibility that alien could establish eligibility for asylum under INA § 208, withholding of removal under INA § 241(B)(3), or protection from removal under the convention against torture. "
+FCMP,Family Case Management Program
+"Facilities Adhering to ICE Performance Based National Detention Standards (PBNDS2011, PBNDS 2008, and NDS 2019)","Meets Standards: The facility’s detention functions are being adequately performed. Although deficiencies may be found, they do not detract from the acceptable accomplishment of vital functions or from the delivery of care and well-being for ICE detainees. Internal controls are in place and appropriate corrective actions to resolve deficiencies can be implemented."
+,"Does Not Meet Standards: The facility’s detention functions are not being performed at a “meets standards” level. Internal controls are weak, thus resulting in serious deficiencies in one or more program areas. Detention operations may be impaired to the point that the facility is not presently accomplishing vital functions. Internal controls are insufficient to reasonably assure acceptable performance can be expected in the near future."
+Facilities Adhering to ICE National Detention Standards (NDS) 2000:,"Acceptable: The facility’s detention functions are being adequately performed. Although deficiencies may be found, they do not detract from the acceptable accomplishment of vital functions or from the delivery of care and well-being for ICE detainees. Internal controls are in place and appropriate corrective actions to resolve deficiencies can be implemented. "
+,"Deficient: The facility’s detention functions are not being performed at a “meets standards” level. Internal controls are weak, thus resulting in serious deficiencies in one or more program areas. Detention operations may be impaired to the point that the facility is not presently accomplishing vital functions. Internal controls are insufficient to reasonably assure acceptable performance can be expected in the near future. "
+Family Unit,Aliens identified as part of family unit are measured based off the Case Family Status of Intact and Intact-Reunified for that alien.  This includes those aliens identified as a family member by either CBP and/or ICE. Designation as a Family Unit member does not imply that all members of the family unit were removed. 
+GPS,Global positioning system tracking device
+Head of Household,Parent or legal guardian of a non-U.S. citizen child or children under the age of 18.
+ICE,Immigration and Customs Enforcement 
+ICE Threat Level (ADP),"The average daily population by ICE Threat Level. Threat level is determined by the criminality of a detainee, including the recency of the criminal behavior and its severity. A detainee can be graded on a scale of one to three with one being the highest severity. If a detainee has no criminal convictions, he/she will be classified as “No ICE Threat Level.”"
+Inspection Ratings,"ICE detention facilities are inspected and rated using a Pass/Fail grading system. Annual or biennial inspections, which measure a facility’s program performance and compliance to ICE detention standards over time, will result in ratings."
+Last Inspection Date,The date the facility was last inspected.
+Last Inspection Rating-Final,The most recent finalized inspection rating the facility received.
+Last Inspection Standard,The inspection standard the facility was last inspected against.
+Male/Female,"This indicates the gender(s) of detainees at a facility. M indicates male population, and F indicates female population. Where limited data is available, the default value is M, F."
+Mandatory (ADP),The average daily population of detainees who are subject to mandatory detention.
+Order of Recognizance,A pre-final order alien is released because he/she is not a detention priority. 
+Order of Supervision-No SLRFF,A final order alien is released because the Field Office is unable to obtain a travel document. 
+Order of Supervision,A final order alien is released because the field office is unable to obtain a travel document.  
+Second to Last Inspection Standard,The inspection standard the facility was inspected against during the second to the last inspection.
+Second to Last Rating,The final inspection rating a facility received after the second to last inspection.
+Second to Last Inspection Date,The second to last date the facility was inspected.
+SmartLink,Online tracking device using smart phone or tablet
+TR,Telephonic reporting
+Type--Detailed,"ICE holds detainees in several different types of facilities, listed below:"
+,BOP (Federal Bureau of Prisons): A facility operated by the Federal Bureau of Prisons
+,"DIGSA (Dedicated Intergovernmental Service Agreement): A publicly-owned facility operated by state/local government(s), or private contractors, in which ICE contracts to use all bed space via a Dedicated Intergovernmental Service Agreement; or facilities used by ICE pursuant to Inter-governmental Service Agreements, which house only ICE detainees – typically these are operated by private contractors pursuant to their agreements with local governments."
+,"IGSA (Intergovernmental Service Agreement): A publicly-owned facility operated by state/local government(s), or private contractors, in which ICE contracts for bed space via an Intergovernmental Service Agreement; or local jails used by ICE pursuant to Inter-governmental Service Agreements, which house both ICE and non-ICE detainees, typically county prisoners awaiting trial or serving short sentences, but sometimes also USMS prisoners."
+,SPC (Service Processing Center): A facility owned by the government and staffed by a combination of federal and contract employees.
+,"USMS (United States Marshals Service): A facility primarily contracted with the USMS for housing of USMS detainees, in which ICE contracts with the USMS for bed space."
+,USMS IGA (USMS Intergovernmental Agreement): A USMS Intergovernmental Agreement in which ICE agrees to utilize an already established US Marshal Service contract.
+USCIS,U.S. Citizenship and Immigration Services
+FY2019 ICE Alternatives to Detention,Family Unit (FAMU) subject apprehensions represent all OPB apprehensions of adults (18 years old and over) with a FAMU classification who were subsequently enrolled in ATD.
+,Average Length in Program is calculated for active participants only.
+,Length of Program = 1/31/2020 ATD Original Start Date +1
+FY2025 ICE Average Daily Population and ICE Average Length of Stay,FY2025 YTD ICE Detention data are updated through 09/20/2025 (IIDS Run Date 09/22/2025; EID as of 09/20/2025).
+,"ICE Detention data exclude ORR transfers/facilities, as well as U.S. Marshals Service Prisoners."
+,"The Average Daily Population (ADP) is based on MANDAY Count.  A MANDAY is based on whether a SUBJECT is in an ERO detention facility for the midnight count.  For every SUBJECT in a facility for the midnight count, that corresponds to one MANDAY.  The ADP is the number of MANDAYS for a given time period, divided by the number of days in that time period."
+,"ADP by Arresting Agency, Month and Criminality : FY2022 YTD criminality is defined in the following manner: 
+o 	Convicted Criminal: Immigration Violators with a criminal conviction entered into ICE systems of record at the time of ICE custody.
+o 	Pending Criminal Charges: Immigration Violators with pending criminal charges entered into ICE system of record at the time of ICE custody.
+o 	Other Immigration Violators:  Immigration Violators without any known or a criminal conviction, or pending charges entered into ICE system of record at the time of ICE custody."
+,"Starting in FY2018, ICE defines immigration violators' criminality for Average Length of Stay in the following manner:  
+Convicted Criminal:  Immigration violators with a criminal conviction entered into ICE systems of record at the time of the enforcement action. 
+Pending Criminal Charges:  Immigration Violators with pending criminal charges entered into ICE system of record at the time of the enforcement action.  
+Other Immigration Violators:  Immigration Violators without any known criminal convictions, or pending charges entered into ICE system of record at the time of the enforcement action."
+,"All stats are pulled based on Current Program which attributes all cases back to the Program of the processing officer of the event.  However, if Current Program = OPL, XXX, ZZZ, or null, then Event Program is used."
+,"The ICE Arresting Agency includes the following ERO and HSI Arresting Agency Programs:  287g Program, Alternatives to Detention, ERO Criminal Alien Program, Detained Docket Control, Detention and Deportation, Law Enforcement Area Response Unit, Mobile Criminal Alien Team, Non-Detained Docket Control, Juvenile, Fugitive Operations, Violent Criminal Alien Section, Joint Criminal Alien Response Team, Probation and Parole, Quick Response Team, User Fee Investigations, Joint Terrorism Task Force, Non-User Fee Investigations, HSI Criminal Arrest Only, and Intelligence.  This also includes the Default program area for interface records, and PICS Default value--for user initialization only where the users programs were not updated at the time of the data run."
+,"The CBP Arresting Agency includes the following programs:  Border Patrol, Inspections, Inspections-Air, Inspections-Land, and Inspections-Sea."
+,"Average Length of Stay for Family Residential Centers is determined by including, the length of stay at all facilities during a detention stay that started at an FRC, the detention days that started before the current fiscal year, and only detention days for those released from custody. "
+,"ICE resumed the use of Family Residential Centers on April 7, 2025. Previously ICE discontinued the use of Family Residential Centers on March 31, 2022."
+FY2025 and FY2024 ICE Final Book Outs,FY2025 YTD ICE Final Book Out data are updated through 09/20/2025 (IIDS Run Date 09/22/2025; EID as of 09/20/2025).
+,FY2024 ICE Final Book Out Data is historic and remains static.
+,In FY2024 ICE began tracking Final Bookouts in lieu of Final Releases due to a change in methodology.
+,All bookouts occurring during ICE detention are reported here.  A bookout may be classified as a final release from ICE custody or an interim bookout which occurs during the detention stay.
+,"Bonded Out, Order of Recognizance, Order of Supervision, and Paroled are ICE Final releases from a detention facility. An alien can be currently still in IJ proceedings, have an appeal, or awaiting removal.  Processing Disposition Changed Locally: An IJ has terminated the current proceedings at EOIR's discretion, or the case is being re-processed Release to Remove, an Alien was removed/deported from the U.S. directly from an ICE detention facility. Relief Granted by IJ: Alien was granted a benefit by the IJ and released from an ICE detention facility.  Transfer to US Marshalls or Other LEA: Alien was transferred to another Law Enforcement Agency to address other possible criminal activity. Transferred: Transferred to another AOR or facility, etc."
+FY2025 ICE Removals,FY2025 YTD ICE Removals data are updated through 09/20/2025 (IIDS Run Date 09/22/2025; EID as of 09/20/2025).
+,"ICE Removal Data Include Returns and Expulsions.  Returns include Voluntary Returns, Voluntary Departures and Withdrawals Under Docket Control."
+,"ICE Removals include aliens processed for Expedited Removal (ER) or Voluntary Return (VR) that are turned over to ERO for detention. As of May 12, 2023, aliens processed for ER that were turned over from Border Patrol to ICE for removal via ICE Air are also included. Aliens processed for ER and not detained by ERO or VR after June 1, 2013 and not detained by ERO are primarily processed by Border Patrol.  Starting in March 2025, Title 50 Expulsions were tracked as part of the overall ICE removals population."
+,"Starting in FY2009, ICE began to ""lock"" removal statistics on October 5th at the end of each fiscal year and counted only the Aliens whose removal or return was already confirmed.  Aliens removed or returned in that fiscal year but not confirmed until after October 5th were excluded from the locked data and thus from ICE statistics.  To ensure an accurate and complete representation of all removals and returns, ICE will include the removals and returns confirmed after October 5th into the next fiscal year.  "
+,Aliens identified as part of family unit are measured based off the Case Family Status of Intact and Intact-Reunified for that alien.  This includes those aliens identified as a family member by either CBP and/or ICE. Designation as a Family Unit member does not imply that all members of the family unit were removed. 
+,"ICE resumed the use of Family Residential Centers on April 7, 2025. Previously ICE discontinued the use of Family Residential Centers on March 31, 2022."
+ICE Currently Detained Population Breakdown,ICE National Docket data are a snapshot as of 09/21/2025 (IIDS Run Date 09/22/2025; EID as of 09/21/2025).
+,"ICE Detention data excludes ORR transfers/facilities, as well as U.S. Marshals Service Prisoners."
+,"Starting in FY2018, ICE defines immigration violators' criminality in the following manner:  
+Convicted Criminal:  Immigration violators with a criminal conviction entered into ICE systems of record at the time of the enforcement action. 
+Pending Criminal Charges:  Immigration Violators with pending criminal charges entered into ICE system of record at the time of the enforcement action.  
+Other Immigration Violators:  Immigration Violators without any known criminal convictions, or pending charges entered into ICE system of record at the time of the enforcement action."
+,"The ICE Arresting Agency includes the following ERO and HSI Arresting Agency Programs:  287g Program, Alternatives to Detention, ERO Criminal Alien Program, Detained Docket Control, Detention and Deportation, Law Enforcement Area Response Unit, Mobile Criminal Alien Team, Non-Detained Docket Control, Juvenile, Fugitive Operations, Violent Criminal Alien Section, Joint Criminal Alien Response Team, Probation and Parole, Quick Response Team, User Fee Investigations, Joint Terrorism Task Force, Non-User Fee Investigations, HSI Criminal Arrest Only, and Intelligence.  This also includes the Default program area for interface records, and PICS Default value--for user initialization only where the users programs were not updated at the time of the data run."
+,"The CBP Arresting Agency includes the following programs:  Border Patrol, Inspections, Inspections-Air, Inspections-Land, and Inspections-Sea."
+,"Processing dispositions of Other may include, but are not limited to, Aliens processed under Administrative Removal, Visa Waiver Program Removal, Stowaway or Crewmember."
+,"A stateless person is someone who, under national laws, does not enjoy citizenship – the legal bond between a government and an individual – in any country."
+,"ICE resumed the use of Family Residential Centers on April 7, 2025. Previously ICE discontinued the use of Family Residential Centers on March 31, 2022."
+FY2025 ICE Initial Book-Ins,FY2025 YTD ICE Book-ins data is updated through 09/20/2025 (IIDS Run Date 09/22/2025; EID as of 09/20/2025).
+,"ICE Detention data excludes ORR transfers/facilities, as well as U.S. Marshals Service Prisoners."
+,"All stats are pulled based on Current Program which attributes all cases back to the Program of the processing officer of the event.  However, if Current Program = OPL, XXX, ZZZ, or null, then Event Program is used."
+,"The ""ICE"" Arresting Agency includes ERO, HSI, and Other programs."
+,"ERO Programs include CAP Programs (ERO Criminal Alien Program, Joint Criminal Alien Response Team, Law Enforcement Area Response Units, and Violent Criminal Alien Section, and Other Programs), Fugitive Operations, 287G Program, Detained Docket Control, Non-Detained Docket Control, Mobile Criminal Alien Team, Alternatives to Detention, Detention and Deportation, and Juvenile."
+,"HSI Programs include HSI Criminal Arrest Only, Intelligence, Joint Terrorism Task Force, Non-User Fee Investigations, Quick Response Team, and User Fee Investigations."
+,"Other Programs include Adjudications, Asylum, and PICS Default Value - for user initialization only; these are included in the CAP Program Counts."
+,"The CBP Arresting Agency includes the following programs:  Border Patrol, Inspections, Inspections-Air, Inspections-Land, and Inspections-Sea."
+,"Starting in FY2018, ICE defines immigration violators' criminality in the following manner:  
+Convicted Criminal:  Immigration violators with a criminal conviction entered into ICE systems of record at the time of the enforcement action. 
+Pending Criminal Charges:  Immigration Violators with pending criminal charges entered into ICE system of record at the time of the enforcement action.  
+Other Immigration Violators:  Immigration Violators without any known criminal convictions, or pending charges entered into ICE system of record at the time of the enforcement action."
+,"ICE resumed the use of Family Residential Centers on April 7, 2025. Previously ICE discontinued the use of Family Residential Centers on March 31, 2022."
+USCIS Average Time from USCIS Fear Decision Service Date to ICE Release (In Days) & Aliens with USCIS-Established Fear Decisions in an ICE Detention Facility,Aliens Currently in ICE Detention Facilities data are a snapshot as 09/21/2025 (IIDS Run Date 09/22/2025; EID as of 09/21/2025).
+,FY2025 YTD ICE Final Book Out data are updated through 09/20/2025 (IIDS Run Date 09/22/2025; EID as of 09/20/2025).
+,"ICE Detention data excludes ORR transfers/facilities, as well as U.S. Marshals Service Prisoners."
+,USCIS provided data containing APSO (Asylum Pre Screening Officer) cases clocked during FY2023 - FY2025. Data were received on 09/22/2025.
+,Aliens Currently in ICE Detention Facilities and the Average Time from USCIS Fear Decision Service Date to ICE Release are determined by matching the Alien File Numbers in the data provided by USCIS to ICE Detention data.  Data only include Alien File Numbers from the USCIS data that have USCIS Fear Determinations of Persecution Claim Established or Torture Claim Established.  Data only include ICE Detention Stays for which the USCIS Decision Service Date falls on or after the initial book in date of the current detention stay.  ICE Detention Stays for which the Decision Service Date falls before the initial book in or after release are not included.
+,"An Aliens Fear Screening Determination cannot be confirmed as directly related to an ICE Detention Stay, even if the USCIS Decision Service Date falls within the ICE Detention Stay."
+,"Of the 443,123 records in the USCIS provided data, the breakdown of the fear screening determinations is as follows; 212,762 positive fear screening determinations, 160,571 negative fear screening determinations and 69,790 without an identified determination. Of the 212,762 with positive fear screening determinations; 128,141 have Persecution Claim Established and 84,621 have Torture Claim Established."
+,Aliens Currently in ICE Detention Facilities and the Average Time from USCIS Fear Decision Service Date to ICE Release include detentions not associated with a removal case.
+,"The data provided by USCIS contains multiple records for some Alien File Numbers. There are 443,123 unique fear determinations and 35,950 of those have multiple records in the data provided by USCIS. The Alien File Numbers with multiple USCIS records are treated as follows:                                         
+• If an Alien File Number is associated with both positive and negative fear screening determinations, only the most recent screening is included.
+• If an Alien File Number is associated with multiple positive fear determinations and only one ICE Detention Stay, only the determinations for which the USCIS Decision Service Date falls within the detention stay are included.
+• If an Alien File Number is associated with multiple positive fear determinations and multiple ICE Detention Stays, all determinations for which the USCIS Decision Service Date falls within an ICE Detention Stay are included.
+• If an Alien File Number has multiple positive fear determinations for which the USCIS Decision Service Dates fall within a single ICE Detention Stay, this is counted as a single detention."
+,"Average Time from USCIS Fear Decision Service Date to ICE Release is calculated from the relevant ICE Detention Stays described above, where the USCIS Decision Service Date for a USCIS Fear Determination of Persecution Claim Established or Torture Claim Established falls within an ICE Detention Stay.  The average time for a fiscal year is the average number of days between the USCIS Decision Service Date and the final release from ICE Custody for that fiscal year.  The fiscal year for an ICE Detention Stay in this metric is the fiscal year in which the Alien was released from ICE Custody. "
+ICLOS and Detainees ,ICLOS is the average In Custody Length of Stay and is a calculation of how long a detainee has been in custody at a particular point in time and the formula used for this calculation is Date – Book In Date 
+,"The four categories the ICLOS and Detainees tab is broken out by are 
+•	Adult Facility Individuals
+o	Anyone who is in an adult facility and does not have a post determined positive fear claim at the date of the snapshot 
+•	FRC Facility Individuals
+o	Anyone who is in a family facility and does not have a post determined positive fear claim at the date of the snapshot 
+•	Post-Determination for Adult Facility Individuals with Positive Fear Claim
+o	Anyone who is in an adult facility and has a post determined positive fear claim at the date of the snapshot 
+•	Post-Determination for FRC Facility Individuals with Positive Fear Claim
+o	Anyone who is in a family facility and has a post determined positive fear claim at the date of the snapshot"
+,The mid for each month corresponds to the 15th of the month and end corresponds to the last day of the month. 
+,"ICE resumed the use of Family Residential Centers on April 7, 2025. Previously ICE discontinued the use of Family Residential Centers on March 31, 2022."
+,It was assumed that if a positive fear claim happened within five days of the initial book in that it was related to the detention stay. This was to account for the 72-hour transfer period from CBP to a detention facility and to account for additional time due to coronavirus.
+,ICE ICLOS and Detainees Data are updated through 09/24/2025 (IIDS Run Date 09/25/2025; EID as of 09/24/2025).
+Monthly Bond Statistics,FY2025 YTD ICE Final Book Out data are updated through 09/20/2025 (IIDS Run Date 09/22/2025; EID as of 09/20/2025).
+,FY2024 ICE Final Bookouts data is historic and remains static.
+,In FY2024 ICE began tracking Final Bookouts in lieu of Final Releases due to a change in methodology.  Prior year data reflects ICE Final Releases.
+,All bookouts occurring during ICE detention are reported here.  A bookout may be classified as a final release from ICE custody or an interim bookout which occurs during the detention stay.
+,"Bonded Out, Order of Recognizance, Order of Supervision, and Paroled are ICE Final releases from a detention facility. An Alien can be currently still in IJ proceedings, have an appeal, or awaiting removal.  Processing Disposition Changed Locally: An IJ has terminated the current proceedings at EOIR's discretion, or the case is being re-processed Release to Remove, a Alien was removed/deported from the U.S. directly from an ICE detention facility. Relief Granted by IJ: Alien was granted a benefit by the IJ and released from an ICE detention facility.  Transfer to US Marshalls or Other LEA: Alien was transferred to another Law Enforcement Agency to address other possible criminal activity. Transferred: Transferred to another AOR or facility, etc."
+,"ICE Detention data exclude ORR transfers/facilities, and U.S. Marshals Service prisoners."
+,BMU provided data containing Bonds Posted cases recorded from 08/01/2024 - 09/022/2025. Data were received on 09/23/2025.
+,Bond Posted Book Outs (%) is calculated by the sum total count of ICE Final Book Outs of the aliens with bond posted divided by the total count of ICE Final Book Outs. 
+,Bond Posted Releases (%) is calculated by the sum total count of ICE Final Releases of the aliens with bond posted divided by the total count of ICE Final Releases. 
+,STU determines Bonded Out releases by Release Reason entered and Detention Book Out Date. BMU data uses the Bond Post Date which is not necessarily the same as the Detention Book Out Date.
+Individuals with Credible Fear Parole,FY2025 YTD Encounters data is updated through 09/24/2025 (IIDS Run Date 09/25/2025; EID as of 09/24/2025).
+,Parole requested and parole granted dates are based on the Case Action Decision Date contained in the system of record.
+,"Parole granted is defined as Agency-based case action jurisdiction and case decision is ""Granted""."
+,"Parole denied is defined as Agency-based case action jurisdiction and case decision is ""Denied""."
+,Parole decisions may not be in the same month as parole requested.
+"Semiannual Arrests, Bookins and Removals",For United States Armed Forces tables:
+,·       FY2025 ICE Arrests data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Detention data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Removals data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2018-FY2024 data are historical and remain static.
+,For United States Citizens tables:
+,·       FY2025 ICE Arrests data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Detention data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Removals data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2018-FY2024 data are historical and remain static.
+,For Parents of United States Citizens tables:
+,·       FY2025 ICE Arrests data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Detention data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Removals data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2018-FY2024 data are historical and remain static.
+,For Temporary Protected Status Countries tables:
+,·       FY2025 ICE Arrests data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Detention data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2025 ICE Removals data are updated through 04/22/2025 (IIDS Run Date 04/23/2025; EID as of 04/22/2025).
+,·       FY2018-FY2024 data are historical and remain static.
+,"USC Arrests, Booking and Removals stats are pulled based on administrative enforcement actions executed by ERO Officers."
+,Parents of United States Citizen determined by relationship flag and citizenship of child relation. Parents of U.S. citizens mentioned here are non-citizens who have identified themselves as having U.S. citizen children. This can refer to either one or both parents. The totals given do not imply that a U.S. citizen child has left the country with the parent. 
+,"ERO Administrative Arrests include all ERO Programs.  ERO Programs include Detention and Deportation (DDP), Fugitive Operations (FUG), Alternatives to Detention (ATD), Criminal Alien Program (CAP), Violent Criminal Alien Section (VCS), ERO Criminal Prosecutions (ECP), Detained Docket Control (DDC), Non-Detained Docket Control (NDD), Joint Criminal Alien Response Team (JCT), Juvenile (JUV), Law Enforcement Area Response (LEA), Mobile Criminal Alien Team (MCT), 287G Program (287g), and 287g Task Force (TFM)."
+,All stats are pulled based on Current Program which attributes all cases back to the Program of the processing officer of the event.
+,"Country of Citizenship is derived from the ICE system of record as it is input by the officer at the time of processing. An ""Unknown"" Country indicates the alien failed or refused to identify a country of citizenship or the officer lacked documentation to do so."
+,"ICE Detention data exclude ORR transfers/facilities, as well as U.S. Marshals Service Prisoners."
+,"All stats are pulled based on Current Program which attributes all cases back to the Program of the processing officer of the event. However, if Current Program = OPL, XXX, ZZZ, or null, then Event Program is used."
+,"The ""ICE"" Arresting Agency includes the following ERO and HSI Arresting Agency programs: 287g Program, 287g Task Force, Alternatives to Detention, ERO Criminal Alien Program, Detained Docket Control, Detention and Deportation, Law Enforcement Area Response Unit, Mobile Criminal Alien Team, Non-Detained Docket Control, Juvenile, Fugitive Operations, Violent Criminal Alien Section, ERO Criminal Prosecutions, Joint Criminal Alien Response Team, Probation and Parole, Quick Response Team, User Fee Investigations, Joint Terrorism Task Force, Non-User Fee Investigations, HSI Criminal Arrest Only, and Intelligence. This also includes the Default program area for interface records, and PICS Default value - for user initialization only where the users programs were not updated at the time of the data run."
+,"ICE Removal Data Include Returns and Expulsions.  Returns include Voluntary Returns, Voluntary Departures and Withdrawals Under Docket Control."
+,"ICE Removals include aliens processed for Expedited Removal (ER) or Voluntary Return (VR) that are turned over to ERO for detention. As of May 12, 2023, aliens processed for ER that were turned over from Border Patrol to ICE for removal via ICE Air are also included. Aliens processed for ER and not detained by ERO or VR after June 1, 2013 and not detained by ERO are primarily processed by Border Patrol.  Starting in March 2025, Title 50 Expulsions were tracked as part of the overall ICE removals population."
+,Veteran Status flag implemented during FY2021. Prior years required manual input by the officers in the database. 
+TPS Countries,"Burma (Myanmar) designated TPS as of 05/25/2021. Arrests, Bookins, and Removals reported are since the designation date."
+,"Haiti designated TPS as of 08/03/2021. Arrests, Bookins, and Removals reported are since the designation date."
+,"Venezuela designated TPS as of 03/09/2021. Arrests, Bookins, and Removals for reported are since the designation date."
+,"Afghanistan designated TPS as of 05/20/2022. Arrests, Bookins, and Removals for reported are since the designation date."
+,"Cameroon designated TPS as of 06/07/2022. Arrests, Bookins, and Removals reported are since the designation date."
+,"Ethiopia designated TPS as of 12/12/2022. Arrests, Bookins, and Removals reported are since the designation date."
+,"Ukraine designated TPS as of 04/19/2022. Arrests, Bookins, and Removals for  reported are since the designation date."
+,"Ukraine designated TPS as of 11/27/2024. Arrests, Bookins, and Removals for  reported are since the designation date."

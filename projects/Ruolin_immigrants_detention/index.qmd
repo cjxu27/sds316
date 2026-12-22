@@ -1,0 +1,313 @@
+---
+title: "Who Is Held in ICE Detention? Criminal Conviction Status in the FY2025 Detained Population"
+author:
+  - "Ruolin Kang"
+date: 2026-12-21
+description: "An exploration of the criminal conviction status of people held in ICE detention during fiscal year 2025, the first year of President Trump's second term."
+categories: [Demographics, Immigration, Detention, Crimmigration]
+image: "images/2025-09-20_broadview_il_ice_protest.png"
+bibliography: bibliography.bib
+
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{python}
+# Import data and packages
+
+import pandas as pd
+import matplotlib.pyplot as plt
+from pyprojroot import here # this helps us navigate tricky path stuff between local runs and quarto builds
+
+# Load the data using here() with the path from the project root
+detention = pd.read_csv(here("projects/Ruolin_immigrants_detention/data/detention_fy25.csv"), sep=',', header=None)
+facilities = pd.read_csv(here("projects/Ruolin_immigrants_detention/data/facilities_fy25.csv"), sep=',', header=6)
+
+#  one-day count by criminality (September 21, 2025), row 19 is the Total row
+criminality = detention.iloc[19:23, [0, 1, 3, 5]].copy()
+criminality.columns = ['Criminality', 'ICE', 'CBP', 'Total']
+criminality['ICE'] = pd.to_numeric(criminality['ICE'])
+criminality['CBP'] = pd.to_numeric(criminality['CBP'])
+criminality['Total'] = pd.to_numeric(criminality['Total'])
+
+groups = criminality.iloc[1:4].copy() # just the three groups, without the Total row
+total_detained = criminality.iloc[0]['Total']
+groups['Percent'] = groups['Total'] / total_detained * 100
+
+# threat levels across all facilities (FY2025 ADP)
+threat = facilities[['ICE Threat Level 1', 'ICE Threat Level 2', 'ICE Threat Level 3', 'No ICE Threat Level']].sum()
+threat_percent = threat / threat.sum() * 100
+
+# monthly ADP by agency and criminality
+months = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']
+monthly = detention.iloc[91:103, 1:13].copy()
+monthly.columns = months
+monthly.index = ['CBP Total', 'CBP Convicted', 'CBP Pending', 'CBP Other',
+                 'ICE Total', 'ICE Convicted', 'ICE Pending', 'ICE Other',
+                 'All Total', 'All Convicted', 'All Pending', 'All Other']
+monthly = monthly.astype(float)
+```
+
+![Protesters outside the ICE Processing Center in Broadview, Illinois, on September 20, 2025.](images/2025-09-20_broadview_ice_processing_center_protest.png)
+
+## Introduction
+
+Immigration detention is usually explained as a public safety tool: the people held by U.S. Immigration and Customs Enforcement (ICE) are described as dangerous people who need to be removed from communities. This project asks whether ICE's own numbers fit that description. I look at how many detainees have a criminal conviction, how serious the recorded convictions are, and how the detained population changed over the year.
+
+I focus on fiscal year 2025 because it covers the start of President Trump's second term. On January 20, 2025, his first day back in office, he signed Executive Order 14159, *Protecting the American People Against Invasion*, which revoked the previous administration's immigration enforcement policies [@eo14159]. Detention grew quickly in the months that followed, which makes FY2025 a useful year for looking at who is held when detention expands.
+
+::: callout-important
+This project examines the criminal conviction status of people held in ICE detention during FY2025, the first year of President Trump's second term, and compares it with the idea that detention targets the "most dangerous" people. Early results show that about 71.5% of detainees had no criminal conviction, only about 6.6% were in ICE's most severe threat level, and among people arrested by ICE, the group with no conviction and no pending charges grew almost 18 times between October 2024 and August 2025.
+:::
+
+## Background
+
+Legal scholars have described the growing overlap between immigration law and criminal law as **"crimmigration"**: immigration enforcement borrows the tools of the criminal system, such as arrest and detention, while immigrants are increasingly treated as criminals [@stumpf2006]. García Hernández traces how the United States built a large system of immigration prisons, and argues that locking up immigrants has become a normal part of immigration policy even though immigration detention is legally civil, not criminal [@garciahernandez2019].
+
+Earlier research has used government data to describe this system. Ryo and Peacock analyzed records for everyone ICE detained in FY2015 and showed how widely detention is spread across hundreds of facilities, many of them far from legal help [@ryo2018]. More recent analyses focus on the criminal records of detainees. Bier, at the Cato Institute, reported that 73% of people booked into ICE detention at the start of FY2026 had no criminal conviction, and only about 5% had a violent conviction [@bier2025]. My project adds to this work by looking at the whole of FY2025 with ICE's own published numbers.
+
+## About the Data
+
+The data come from ICE's **FY2025 Detention Statistics** [@ice2025], which ICE publishes on its Detention Management website (`FY25_detentionStats09242025.xlsx`). It covers fiscal year 2025 (October 1, 2024 – September 30, 2025), but the numbers only go through September 20, 2025, so September is a partial month.
+
+The Excel file has 10 tabs. I used three of them:
+
+- `Detention FY25`: about 10 summary tables stacked on top of each other in one sheet. I used two of them: detainees by criminality and arresting agency, and monthly detention by criminality.
+- `Facilities FY25`: one row for each detention facility. I used it for the ICE Threat Levels and the number of detainees with and without convictions.
+- `Footnotes`: ICE's definitions for each category. I used it to understand terms like "Convicted Criminal" and "ICE Threat Level."
+
+The dataset has no rows for individual people. Every number is a count or an average that ICE has already summarized, so I can see how many people are in each category but not what anyone was charged with or convicted of.
+
+The numbers also come in two different units:
+
+- A one-day count: the number of people in detention on September 21, 2025 (59,762 people).
+- Average daily population (ADP): the number of people held on an average day, for each month or for the whole year. The threat levels and the monthly numbers use ADP.
+
+Because these are different units, I don't compare them directly.
+
+ICE sorts detainees into three groups based on what is in its records at the time of arrest [@ice2025]:
+
+- `Convicted Criminal`: has a criminal conviction.
+- `Pending Criminal Charges`: has criminal charges, but no conviction.
+- `Other Immigration Violator`: no known conviction and no pending charges.
+
+ICE also gives detainees with convictions an **ICE Threat Level** from 1 (most severe) to 3 (least severe), based on how serious and how recent their criminal history is. Detainees without a level are counted as "No ICE Threat Level."
+
+## The Process
+
+### Data Cleaning & Preprocessing
+
+ICE only publishes the data as an Excel file, so I saved the three tabs I needed as CSV files. The `Detention FY25` tab has many small tables stacked on one sheet, so I cut out the two tables I needed by their row positions and kept only the count columns. The numbers in this tab were read in as text, so I converted them to numbers, and I gave the rows of the monthly table my own labels (like `ICE Convicted`). For the `Facilities FY25` tab, I skipped the notes at the top and added up the threat level columns across all 189 facilities.
+
+Since people with pending charges have not been convicted, I combined `Pending Criminal Charges` and `Other Immigration Violator` into one "no conviction" group for some results. I also found that about 6,883 people with convictions had no threat level, so when I look only at convicted detainees, I show them as their own group. Finally, because September 2025 is a partial month, I compared October 2024 with August 2025 when looking at change over time.
+
+None of the columns I used had missing values, and I did not remove any outliers.
+
+### Exploratory Data Analysis
+
+My exploration started with ICE's table of people currently detained on September 21, 2025, when 59,762 people were in ICE detention. I wanted to, first, understand two things about the data: who arrested these detainees and how the detained population changed over FY2025.
+
+#### Arresting Agency
+
+The table of people currently detained splits them by the agency that arrested them: ICE, which mostly arrests people inside the U.S., and Customs and Border Protection (CBP), which mostly arrests people at or near the border. @tbl-agency compares the two. Overall, ICE arrested 46,015 detainees (77.0%) and CBP arrested 13,747 (23.0%). However, the split was very different across the three groups. More than 90% of `Convicted Criminal` and `Pending Criminal Charges` detainees were arrested by ICE, but 40.4% of `Other Immigration Violator` detainees were arrested by CBP. In fact, 11,223 of the 13,747 detainees arrested by CBP were in this group. This means that a large part of the group with no record came from the border.
+
+```{python}
+#| label: tbl-agency
+#| tbl-cap: "Detainees by criminality and arresting agency, September 21, 2025. Data from ICE's FY2025 Detention Statistics"
+
+agency = criminality.copy()
+agency['% ICE'] = (agency['ICE'] / agency['Total'] * 100).round(1)
+agency['% CBP'] = (agency['CBP'] / agency['Total'] * 100).round(1)
+
+agency = agency[['Criminality', 'ICE', '% ICE', 'CBP', '% CBP', 'Total']]
+agency = agency.set_index('Criminality') # use the group names as row labels
+agency
+```
+
+#### Detention Over Time
+
+I also looked at how the detained population changed during FY2025 using the monthly average daily population. On an average day, detention grew from about 38,712 people to 60,930, an increase of about 57% in less than a year. Every group grew, but not at the same speed. `Pending Criminal Charges` grew the most, about three times larger (+211.4%), while `Convicted Criminal` grew by 71.7%. `Other Immigration Violator` only grew by 18.0% overall, which surprised me, since it was the largest group. 
+
+```{python}
+#| label: tbl-change
+#| tbl-cap: "Average daily population by criminality, October 2024 vs. August 2025. Data from ICE's FY2025 Detention Statistics"
+
+change = pd.DataFrame()
+change['Group'] = ['Convicted Criminal', 'Pending Criminal Charges', 'Other Immigration Violator', 'Total']
+change['October 2024'] = [monthly.loc['All Convicted', 'Oct'], monthly.loc['All Pending', 'Oct'],
+                          monthly.loc['All Other', 'Oct'], monthly.loc['All Total', 'Oct']]
+change['August 2025'] = [monthly.loc['All Convicted', 'Aug'], monthly.loc['All Pending', 'Aug'],
+                         monthly.loc['All Other', 'Aug'], monthly.loc['All Total', 'Aug']]
+change['Change'] = change['August 2025'] - change['October 2024']
+change['% Change'] = change['Change'] / change['October 2024'] * 100
+
+# round so the table is easier to read
+change['October 2024'] = change['October 2024'].round().astype(int)
+change['August 2025'] = change['August 2025'].round().astype(int)
+change['Change'] = change['Change'].round().astype(int)
+change['% Change'] = change['% Change'].round(1)
+
+change = change.set_index('Group')
+change
+```
+
+## Results
+
+### Result 1: Most people in ICE detention did not have a criminal conviction
+
+On September 21, 2025, 59,762 people were in ICE detention. As seen in @fig-criminality, only 17,007 of them (28.5%) were `Convicted Criminal`. The largest group was `Other Immigration Violator`, with 27,746 people (46.4%) who had no conviction and no pending charges. Another 15,009 people (25.1%) had pending criminal charges but had not been convicted.
+
+```{python}
+#| label: fig-criminality
+#| fig-cap: "Data from ICE's FY2025 Detention Statistics, currently detained population on September 21, 2025"
+
+plt.figure(figsize=(9, 4))
+plt.barh(groups['Criminality'], groups['Total'], color=['#257de0', '#f47230', '#f47230'])
+
+# percent at the end of each bar
+for i in range(3):
+    plt.text(groups['Total'].iloc[i] + 300, i, str(round(groups['Percent'].iloc[i], 1)) + '%', va='center')
+
+plt.gca().invert_yaxis() # puts Convicted at the top
+plt.title('ICE Detained Population by Criminality')
+plt.xlabel('Number of people detained')
+plt.xlim(0, 33000)
+plt.tight_layout()
+plt.show()
+```
+
+
+Together, 42,755 detainees, about 71.5%, had no criminal conviction. That's about 5 out of every 7 people. Even if I count everyone with pending charges as "criminal," that only adds up to about 54% of detainees, which means almost half of the people in ICE detention had no criminal record in ICE's own data. This is a count from one day, but the facilities tab, which uses the average daily population over the whole year, shows a similar split: about 30% of detainees had a conviction and about 70% did not.
+
+### Result 2: Only a small share of detainees were in ICE's most severe threat level
+
+Result 1 shows how many detainees had a conviction, but not how serious those convictions were. I looked at ICE Threat Levels, which ICE gives to detainees with criminal convictions based on how serious and how recent their criminal history is. These numbers are the average daily population over FY2025, added up across all 189 facilities. @fig-waffle uses a waffle chart where each square is about 1% of detainees.
+
+```{python}
+#| label: fig-waffle
+#| fig-cap: "Data from ICE's FY2025 Detention Statistics, average daily population across all facilities"
+
+p1 = threat_percent['ICE Threat Level 1']
+p2 = threat_percent['ICE Threat Level 2']
+p3 = threat_percent['ICE Threat Level 3']
+p_none = threat_percent['No ICE Threat Level']
+
+# how many of the 100 squares each group gets
+n1 = round(p1)
+n2 = round(p2)
+n3 = round(p3)
+n_none = 100 - n1 - n2 - n3 # whatever is left over, so it adds up to 100
+
+x = []
+y = []
+for i in range(100):
+    x.append(i % 10)
+    y.append(9 - i // 10)
+
+a = n1
+b = n1 + n2
+c = n1 + n2 + n3
+
+plt.figure(figsize=(7, 8))
+plt.scatter(x[0:a], y[0:a], color='#0f4a96', marker='s', s=600, label='ICE Threat Level 1 (' + str(round(p1, 1)) + '%)')
+plt.scatter(x[a:b], y[a:b], color='#2370cd', marker='s', s=600, label='ICE Threat Level 2 (' + str(round(p2, 1)) + '%)')
+plt.scatter(x[b:c], y[b:c], color='#84b9f3', marker='s', s=600, label='ICE Threat Level 3 (' + str(round(p3, 1)) + '%)')
+plt.scatter(x[c:100], y[c:100], color='#b5b5b5', marker='s', s=600, label='No ICE Threat Level (' + str(round(p_none, 1)) + '%)')
+
+plt.title('All Detainees by ICE Threat Level (each square = about 1%)')
+plt.ylim(-3, 10) 
+plt.legend(loc='lower center', ncol=2, markerscale=0.4) 
+plt.axis('off')
+plt.tight_layout()
+plt.show()
+```
+
+Only 7 of the 100 squares are Threat Level 1. On an average day in FY2025, about 3,145 people (6.6%) were in the most severe level, 1,749 (3.7%) were in Level 2, and 2,383 (5.0%) were in Level 3. All three levels together made up only about 15% of detainees, while 84.7% had no threat level at all. If detention mainly held the "most dangerous" people, I would expect Level 1 to be a much bigger part of this chart.
+
+### Result 3: About half of detainees with convictions had no threat level
+
+The footnotes say that "No ICE Threat Level" is for detainees with no criminal convictions. To check this, I compared the number of people with convictions in the facilities tab (`Male Crim` + `Female Crim`) with the number of people who had a threat level. About 14,160 people had a conviction, but only about 7,277 had a threat level 1–3. That leaves about **6,883 people with convictions who were never given a threat level**, and they are counted in "No ICE Threat Level" along with people who have no conviction. @fig-convicted-level shows only the detainees with convictions.
+
+```{python}
+#| label: fig-convicted-level
+#| fig-cap: "Data from ICE's FY2025 Detention Statistics, average daily population of detainees with convictions"
+
+crim_total = facilities['Male Crim'].sum() + facilities['Female Crim'].sum()
+leveled = threat['ICE Threat Level 1'] + threat['ICE Threat Level 2'] + threat['ICE Threat Level 3']
+no_level = crim_total - leveled
+
+level_names = ['ICE Threat Level 1', 'ICE Threat Level 2', 'ICE Threat Level 3', 'No threat level assigned']
+level_values = [threat['ICE Threat Level 1'], threat['ICE Threat Level 2'], threat['ICE Threat Level 3'], no_level]
+
+plt.figure(figsize=(9, 4))
+plt.barh(level_names, level_values, color=['#0f4a96', '#2370cd', '#84b9f3', '#b5b5b5'])
+
+# percent of all detainees with convictions
+for i in range(4):
+    percent = level_values[i] / crim_total * 100
+    plt.text(level_values[i] + 80, i, str(round(percent, 1)) + '%', va='center')
+
+plt.gca().invert_yaxis()
+plt.title('Detainees with Convictions by ICE Threat Level')
+plt.xlabel('Average daily population (FY2025)')
+plt.xlim(0, 7800)
+plt.tight_layout()
+plt.show()
+```
+
+Even among people who do have a conviction, only 22.2% were in Threat Level 1. Almost half (48.6%) had no threat level, which was the largest group in the chart. The dataset doesn't explain why these people were not given a level. One possibility is that their records hadn't been reviewed yet, but I can't confirm this with ICE's summary tables. What this does mean is that the threat level numbers leave out almost half of the people with convictions, so they are not a complete picture of how serious detainees' criminal histories are. Even in the most extreme case, if every one of these 6,883 people belonged in Level 1, Level 1 would still only be about 21% of all detainees.
+
+### Result 4: The growth in detention came from ICE arrests of people without convictions
+
+In @tbl-change, the `Other Immigration Violator` group only grew by 18% overall. But this number combines two agencies that moved in opposite directions. From October 2024 to August 2025, the number of detainees arrested by ICE more than tripled, from about 14,285 to 46,899. 
+
+```{python}
+#| label: fig-ice-lines
+#| fig-cap: "Data from ICE's FY2025 Detention Statistics, average daily population of ICE-arrested detainees by month (September is partial, through September 20)"
+
+plt.figure(figsize=(10, 5))
+
+plt.plot(months, monthly.loc['ICE Convicted'], marker='o', color='#257de0', label='Convicted Criminal')
+plt.plot(months, monthly.loc['ICE Pending'], marker='o', color='#f9a77d', label='Pending Criminal Charges')
+plt.plot(months, monthly.loc['ICE Other'], marker='o', color='#f47230', label='Other Immigration Violator')
+
+# numbers for October 
+plt.text(0, monthly.loc['ICE Convicted', 'Oct'] + 500, str(round(monthly.loc['ICE Convicted', 'Oct'])), ha='center')
+plt.text(0, monthly.loc['ICE Pending', 'Oct'] + 500, str(round(monthly.loc['ICE Pending', 'Oct'])), ha='center')
+plt.text(0, monthly.loc['ICE Other', 'Oct'] + 500, str(round(monthly.loc['ICE Other', 'Oct'])), ha='center')
+
+# numbers for September 
+# Convicted and Other end at almost the same number, so I moved one up and one down
+plt.text(11.2, monthly.loc['ICE Convicted', 'Sep'] + 600, str(round(monthly.loc['ICE Convicted', 'Sep'])), va='center')
+plt.text(11.2, monthly.loc['ICE Pending', 'Sep'], str(round(monthly.loc['ICE Pending', 'Sep'])), va='center')
+plt.text(11.2, monthly.loc['ICE Other', 'Sep'] - 600, str(round(monthly.loc['ICE Other', 'Sep'])), va='center')
+
+plt.title('ICE-Arrested Detainees by Criminality, FY2025')
+plt.xlabel('Month (Oct 2024 - Sep 2025)')
+plt.ylabel('Average daily population')
+plt.xlim(-0.5, 12)
+plt.ylim(0, 18500)
+plt.legend(loc='upper left')
+plt.tight_layout()
+plt.show()
+```
+
+Among ICE arrests, all three groups grew, but at very different speeds. From October 2024 to August 2025, the `Convicted Criminal` group grew 1.8 times (9,288 to 17,040), and the `Pending Criminal Charges` group grew 3.5 times (4,132 to 14,369). The `Other Immigration Violator` group, people with no conviction and no pending charges, grew almost **18 times**, from 865 to 15,490. By September, it had almost caught up with the `Convicted Criminal` group.
+
+The lines also show when the changes happened. All three groups stayed almost flat from October to January. They started rising in February, the first full month after President Trump returned to office on January 20, 2025. The biggest single jump was in the `Other Immigration Violator` group between May and June, when it almost doubled in one month, from about 6,063 to 11,819. Because of this, the makeup of ICE detention flipped. In October 2024, about 35% of ICE-arrested detainees had no conviction (pending charges or no record at all). By August 2025, the number grew to 64%
+
+## Conclusion
+
+From the results above, we learn that ICE's own numbers don't match the idea that detention mainly holds the "most dangerous" people. Most detainees had no criminal conviction (Result 1), only a small share were in the most severe threat level (Result 2), and almost half of the people with convictions were never given a threat level (Result 3). As detention grew in FY2025, the fastest growth came from people arrested inside the country with no conviction and no pending charges (Result 4).
+
+This dataset can't explain *why* this happened, but the timing of the changes lines up with several policy changes in 2025. Executive Order 14159 revoked Executive Order 13993, the Biden-era order that set civil immigration enforcement priorities, and let ICE, CBP, and USCIS set their own priorities instead [@eo14159]. Without a national rule that focused enforcement on specific groups, more people without criminal records could become targets for arrest. This fits with Result 4: ICE detainees with no record started rising in February, the first full month after the order, and tripled from about 1,041 in January to 3,165. The biggest jump came a few months later. On May 21, 2025, top administration officials told ICE to aim for at least 3,000 arrests a day, about three times the earlier pace [@axios2025]. In the following month, ICE detainees with no record almost doubled, from about 6,063 in May to 11,819 in June. When an agency has to make many more arrests very quickly, the people it can find most easily may not be the people with the most serious criminal histories.
+
+## Limitations & Thoughts for Future Research
+
+The biggest limitation of this project is that ICE only publishes aggregate data. I can count how many people are in each category, but I can't follow any individual detainee. Because the data cover ICE's whole detained population rather than a sample, I didn't use significance tests, since the differences I report are actual differences in ICE's counts, not estimates. My results also mix two units, a one-day count and the average daily population, so numbers from different results can't be compared directly.
+
+There is no information about offenses, so "Convicted Criminal" could mean anything from a traffic offense to a violent crime. ICE's categories and threat levels are ICE's own labels, not a direct measure of how dangerous anyone is. The only demographic information is sex, so I can't see the age or nationality of detainees, or how long they had lived in the U.S. before being arrested. The threat levels are also incomplete. About 6,883 people with convictions were never given a level, and the data don't explain why. Finally, the policy changes I describe above line up with the timing of the changes in my data, but this dataset can't show that they caused them.
+
+For future research, I would first want to compare FY2025 with earlier years. ICE publishes these statistics every fiscal year, so comparing FY2025 with the other years, would be interesting if other pattern appears. I would also want to look at individual-level data which could show what people were actually convicted of, how long ago, and where they were arrested. Lastly, I want to know what happens to detainees after detention. ICE's `Final Book Outs by Release Reason` table shows whether people leave because they were removed, released, or paroled. Comparing these outcomes for detainees with and without convictions would show whether people with no criminal record are mostly deported or mostly released.

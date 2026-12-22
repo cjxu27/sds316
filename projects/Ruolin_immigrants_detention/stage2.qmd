@@ -1,0 +1,347 @@
+---
+title: Stage 2
+author: Ruolin Kang
+execute:
+  code-fold: true
+---
+
+# Stage 2: Exploring the Dataset
+
+## About
+
+### Dataset
+The dataset is ICE's [FY2025 Detention Statistics](https://www.ice.gov/detain/detention-management), published by U.S. Immigration and Customs Enforcement. It covers Fiscal Year 2025 (October 2024 – September 2025).
+
+ICE only gives it out as an Excel file (`FY25_detentionStats09242025.xlsx`) with 10 tabs. I saved the tabs I might use as CSV files (with `excel_to_csv.py`) and put them in the `data` folder:
+
+- `data/detention_fy25.csv`: the `Detention FY25` tab
+- `data/facilities_fy25.csv`: the `Facilities FY25` tab
+- `data/footnotes.csv`: definitions
+- `data/monthly_bond_statistics.csv` and `data/atd_fy25.csv`: not used yet
+
+### Research Questions
+With this data set, I'm curious to see who is actually in ICE detention. Detention is often described as a way to hold people who are "a danger to public safety", and I wanted to see whether the numbers support that. This dataset only has summary tables, not records for each person. 
+So far, my research questions are: what does ICE's detained population look like, and how did it change during FY2025? I plan to make it more specific once I see what the data can and can't answer.
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+from pyprojroot import here 
+
+# Load the data using here() with the path from the project root
+file_path = here("projects/Ruolin_immigrants_detention/data/detention_fy25.csv")
+detention = pd.read_csv(file_path, sep=',', header=None)
+
+detention.head(10)
+```
+
+
+```{python}
+detention.shape
+```
+
+201 rows and 22 columns
+
+```{python}
+# the table titles all have " by " in them, like "ICE Currently Detained by ..."
+titles = detention[detention[0].str.contains(' by ', na=False)][0]
+print(titles)
+```
+
+The tables that sound useful for my questions:
+
+- ICE Currently Detained by Criminality and Arresting Agency
+- ICE Average Daily Population by Arresting Agency, Month and Criminality
+
+## QUESTION #1: How many people are in ICE detention?
+
+```{python}
+print(detention.iloc[17:23, 0:6])
+```
+
+```{python}
+criminality = detention.iloc[19:23, [0, 1, 3, 5]].copy()
+criminality.columns = ['Criminality', 'ICE', 'CBP', 'Total']
+criminality
+```
+
+```{python}
+criminality.info()
+```
+
+The numbers are stored as `object`, not numbers. I think it's because those columns also have words in other rows of the file. 
+
+```{python}
+criminality['ICE'] = pd.to_numeric(criminality['ICE'])
+criminality['CBP'] = pd.to_numeric(criminality['CBP'])
+criminality['Total'] = pd.to_numeric(criminality['Total'])
+
+total_detained = criminality.iloc[0]['Total']
+print("Total people detained: ", total_detained)
+```
+
+There are 59,762 people in ICE detention. In the footnotes, I found that this is a count from one day (September 21, 2025).
+
+## QUESTION #2: How many of them have a criminal conviction?
+The table has three categories. From `footnotes.csv`, they are based on what is in ICE's records when the person is arrested:
+
+Convicted Criminal          - has a criminal conviction
+Pending Criminal Charges    - has criminal charges, but no conviction (yet)
+Other Immigration Violator  - no known conviction AND no pending charges
+
+
+```{python}
+# drop the Total row so we just have the three categories
+groups = criminality.iloc[1:4].copy()
+
+# percent of all detainees
+groups['Percent'] = groups['Total'] / total_detained * 100
+
+print(groups[['Criminality', 'Total', 'Percent']])
+```
+
+I orginally convicted people would be the biggest group, but the biggest group is people with no conviction and no charges (Other Immigration Violator).
+
+People with pending charges haven't been convicted either, I want to added them to the "no conviction" group.
+
+```{python}
+convicted = groups.iloc[0]['Total']
+no_conviction = groups.iloc[1]['Total'] + groups.iloc[2]['Total']
+
+print("Convicted: ", convicted)
+print("No conviction: ", no_conviction)
+print("Percentage with no conviction: ", no_conviction / total_detained * 100)
+```
+
+About 71.5% had no criminal conviction. That's about 5 out of every 7 people. 
+
+```{python}
+plt.figure(figsize=(9, 3))
+plt.barh(['Convicted', 'No conviction'], [convicted, no_conviction], color=['#257de0', '#f47230'])
+
+# write the percent at the end of each bar
+plt.text(convicted + 300, 0, f"{convicted / total_detained * 100:.1f}%", va='center')
+plt.text(no_conviction + 300, 1, f"{no_conviction / total_detained * 100:.1f}%", va='center')
+
+plt.gca().invert_yaxis() # puts Convicted at the top
+plt.title('ICE detained population: convicted vs. no conviction (September 21, 2025)')
+plt.xlabel('Number of people detained')
+plt.xlim(0, 50000) # leave room for the labels
+plt.tight_layout()
+plt.show()
+```
+
+## QUESTION #3: Who arrested them, ICE or CBP?
+The table also has the arresting agency. ICE arrests are mostly inside the U.S., and CBP arrests are mostly at or near the border. I wondered whether the split is the same for every group.
+
+```{python}
+groups['Percent CBP'] = groups['CBP'] / groups['Total'] * 100
+
+print(groups[['Criminality', 'ICE', 'CBP', 'Percent CBP']])
+print("Overall percent arrested by CBP: ", criminality.iloc[0]['CBP'] / total_detained * 100)
+```
+
+ There's a difference. For people with convictions or charges, more than 90% were arrested by ICE. For `Other Immigration Violator`, about 40% were arrested by CBP. This means a big part of the no-record group were arrested from the border, not from arrests inside the country.
+
+## QUESTION #4: How serious are the convictions?
+The `Detention FY25` file doesn't say anything about how serious the crimes are, but the facilities file has columns for ICE Threat Level.
+
+```{python}
+facilities = pd.read_csv(here("projects/Ruolin_immigrants_detention/data/facilities_fy25.csv"), sep=',')
+facilities.head(8)
+```
+
+The first rows are notes. The real column names are on row 7 of the file, so I used `header=6`.
+
+```{python}
+facilities = pd.read_csv(here("projects/Ruolin_immigrants_detention/data/facilities_fy25.csv"), sep=',', header=6)
+
+print("Number of facilities: ", len(facilities))
+print(facilities.columns)
+```
+
+189 facilities, and one row per facility. 
+`footnotes.csv`:
+
+ICE Threat Level 1   - most severe
+ICE Threat Level 2
+ICE Threat Level 3   - least severe
+No ICE Threat Level  - "If a detainee has no criminal convictions"
+
+
+::: callout-note
+The numbers in this file are average daily population (ADP), which is the number of people held on an average day in FY2025. They're a different unit from the one-day count in Questions 1–3, so I can't compare them.
+:::
+
+```{python}
+threat = facilities[['ICE Threat Level 1', 'ICE Threat Level 2', 'ICE Threat Level 3', 'No ICE Threat Level']].sum()
+threat_percent = threat / threat.sum() * 100
+
+print(threat)
+print(threat_percent)
+```
+
+Only 6.6% are at Level 1, the most severe group.
+
+
+```{python}
+plt.pie(threat, labels=threat.index)   # first try, the small slices were hard to read
+```
+
+```{python}
+p1 = threat_percent['ICE Threat Level 1']
+p2 = threat_percent['ICE Threat Level 2']
+p3 = threat_percent['ICE Threat Level 3']
+
+# when rounded each one by itself I got 7 + 4 + 5 + 85 = 101 squares,
+# so I round the running total
+n1 = round(p1)
+n2 = round(p1 + p2) - n1
+n3 = round(p1 + p2 + p3) - n1 - n2
+n_none = 100 - n1 - n2 - n3
+print("Squares:", n1, n2, n3, n_none)
+
+# one color per square
+square_colors = ['#0f4a96'] * n1 + ['#2370cd'] * n2 + ['#84b9f3'] * n3 + ['#b5b5b5'] * n_none
+
+# x and y position of each square in a 10 x 10 grid
+x = [i % 10 for i in range(100)]
+y = [9 - i // 10 for i in range(100)]
+
+plt.figure(figsize=(8, 6))
+plt.scatter(x, y, c=square_colors, marker='s', s=600)
+
+plt.scatter([], [], color='#0f4a96', marker='s', label=f'ICE Threat Level 1 ({p1:.1f}%)')
+plt.scatter([], [], color='#2370cd', marker='s', label=f'ICE Threat Level 2 ({p2:.1f}%)')
+plt.scatter([], [], color='#84b9f3', marker='s', label=f'ICE Threat Level 3 ({p3:.1f}%)')
+plt.scatter([], [], color='#b5b5b5', marker='s', label=f'No ICE Threat Level ({100 - p1 - p2 - p3:.1f}%)')
+plt.legend(loc='upper center', bbox_to_anchor=(0.5, 0), ncol=2, frameon=False)
+
+plt.title('All detainees by ICE Threat Level (each square ≈ 1% of FY2025 ADP)')
+plt.axis('equal')
+plt.axis('off')
+plt.tight_layout()
+plt.show()
+```
+
+::: callout-note
+At first I was wanting to make a pie chart, but Level 2 and 3 are close in percentage and it's hard to tell the difference by looking at the chart. So I made a "waffle chart" (100 squares, where each square is about 1%.) Matplotlib doesn't have a waffle chart, so I drew 100 square markers with `plt.scatter`.
+:::
+
+## QUESTION #5: Does "No ICE Threat Level" really mean no conviction?
+The footnote says "No ICE Threat Level" is for people with no convictions. But the facilities file also has `Male Crim` and `Female Crim` columns, which count people with convictions. If the footnote is right, I assume Male Crim + Female Crim should be about the same as Level 1 + 2 + 3. 
+
+```{python}
+crim_total = facilities['Male Crim'].sum() + facilities['Female Crim'].sum()
+leveled = threat['ICE Threat Level 1'] + threat['ICE Threat Level 2'] + threat['ICE Threat Level 3']
+
+print("People with a conviction: ", crim_total)
+print("People with a threat level 1-3: ", leveled)
+print("Convicted but no threat level: ", crim_total - leveled)
+```
+
+The two don't match. About 14,160 people have a conviction, but only about 7,277 have a threat level. So about 6,883 convicted people never got a threat level, but they are counted in "No ICE Threat Level". I can't find out why from this dataset, but I will be adding it to my limitations.
+
+What would it look like if I only look at people with a conviction.
+
+```{python}
+no_level = crim_total - leveled
+
+level_names = ['ICE Threat Level 1', 'ICE Threat Level 2', 'ICE Threat Level 3', 'No threat level assigned']
+level_values = [threat['ICE Threat Level 1'], threat['ICE Threat Level 2'], threat['ICE Threat Level 3'], no_level]
+
+for i in range(4):
+    print(level_names[i], ": ", level_values[i] / crim_total * 100)
+```
+
+Only about 22% of convicted detainees are Level 1, and almost half (49%) don't have a level.
+
+```{python}
+plt.figure(figsize=(9, 4))
+plt.barh(level_names, level_values, color=['#0f4a96', '#2370cd', '#84b9f3', '#b5b5b5'])
+
+for i in range(4):
+    plt.text(level_values[i] + 80, i, f"{level_values[i] / crim_total * 100:.1f}%", va='center')
+
+plt.gca().invert_yaxis()
+plt.title('Convicted detainees by ICE Threat Level (FY2025 ADP)')
+plt.xlabel('Average daily population (FY2025)')
+plt.xlim(0, 7800)
+plt.tight_layout()
+plt.show()
+```
+
+## QUESTION #6: How much did detention grow during FY2025?
+
+```{python}
+print(detention.iloc[89:103, 0:13])
+```
+
+The rows don't have clear names, so I re-named them.
+
+```{python}
+months = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']
+
+monthly = detention.iloc[91:103, 1:13].copy()
+monthly.columns = months
+monthly.index = ['CBP Total', 'CBP Convicted', 'CBP Pending', 'CBP Other',
+                 'ICE Total', 'ICE Convicted', 'ICE Pending', 'ICE Other',
+                 'All Total', 'All Convicted', 'All Pending', 'All Other']
+monthly = monthly.astype(float) # text again, change it to numeric
+
+monthly.round(0)
+```
+
+It stays around 39,000–40,000 until January, goes up from February to May, and then jumps by about 7,000 between May and June.
+
+The footnotes say the data only go through September 20, 2025, so September isn't a full month. I compared October with August instead.
+
+```{python}
+oct_total = monthly.loc['All Total', 'Oct']
+aug_total = monthly.loc['All Total', 'Aug']
+
+print("October 2024: ", oct_total)
+print("August 2025: ", aug_total)
+print("Percent increase: ", (aug_total - oct_total) / oct_total * 100)
+```
+
+Detention grew by 57% in less than a year.
+
+
+## QUESTION #7: Is the growth from ICE arrests or CBP arrests?
+In Question 3, CBP arrests were a big part of the no-record group. So which agency is the growth coming from?
+
+```{python}
+print("ICE  October: ", monthly.loc['ICE Total', 'Oct'], " August: ", monthly.loc['ICE Total', 'Aug'])
+print("CBP  October: ", monthly.loc['CBP Total', 'Oct'], " August: ", monthly.loc['CBP Total', 'Aug'])
+```
+
+They go in opposite directions. ICE arrests more than tripled, while CBP arrests went down. So the growth came from arrests inside the country, not from the border.
+
+
+## QUESTION #8: Within ICE arrests, which group grew the most?
+
+```{python}
+for group in ['ICE Convicted', 'ICE Pending', 'ICE Other']:
+    start = monthly.loc[group, 'Oct']
+    end = monthly.loc[group, 'Aug']
+    print(group, ": ", round(start), "->", round(end), " = ", round(end / start, 1), "times bigger")
+```
+
+`ICE Other` (no conviction, no charges) grew almost 18 times, while convicted people didn't even double.
+
+What share of ICE detainees had no conviction (pending + other) in October and in August?
+
+```{python}
+for month in ['Oct', 'Aug']:
+    no_conv = monthly.loc['ICE Pending', month] + monthly.loc['ICE Other', month]
+    print(month, ": ", no_conv / monthly.loc['ICE Total', month] * 100, "% with no conviction")
+```
+
+It flipped. In October, most ICE detainees had a conviction. By August, most didn't.
+
+## What's next
+- Find out what happened between May and June 2025, when the no-conviction group almost doubled in one month.
+- Look at the `ICE Final Book Outs by Release Reason` table (row 35) to see what happens to people after detention: are they removed, released, or paroled?
+- Look into why about 6,883 convicted people have no threat level.
+- Need to test if there's significance between the differences.
