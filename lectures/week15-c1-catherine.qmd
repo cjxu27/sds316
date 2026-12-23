@@ -24,9 +24,8 @@ format:
 ## Today's Plan
 
 -   Understanding and working with GeoJSON data
-
-
 -   Project final report due tomorrow, 12/15
+
 
 ## What is GeoJSON? 
 - GIS file format built on JSON format.
