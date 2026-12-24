@@ -28,7 +28,7 @@ import pandas as pd
 from pyprojroot import here
 
 
-file_path = here("projects/catherine project revamp//dataset/GBVdata.csv")
+file_path = here("projects/catherine_project///dataset/GBVdata.csv")
 df = pd.read_csv(file_path)
 
 
